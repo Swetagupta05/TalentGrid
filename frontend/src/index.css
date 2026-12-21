@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #0F172A;
+    background-color: #FAF8F5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .tg-card {
+    @apply bg-surface border border-warm-200 rounded-2xl shadow-card;
+  }
+
+  .tg-input {
+    @apply w-full rounded-xl border border-warm-200 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle transition-all duration-150 focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/10;
+  }
+
+  .tg-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-navy-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .tg-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-accent-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .tg-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-warm-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-all duration-150 hover:border-warm-300 hover:bg-warm-50 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
