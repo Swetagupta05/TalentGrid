@@ -22,7 +22,8 @@ jobs:
         run: npm --prefix backend install
 
       - name: Validate Prisma schema
-        run: npm --prefix backend exec prisma validate
+        run: npm --prefix backend exec prisma validate -- --schema=prisma/schema.prisma
+        working-directory: backend
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/talentgrid?schema=public
 
