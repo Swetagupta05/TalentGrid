@@ -34,8 +34,16 @@ jobs:
             node --check "$file"
           done < <(find backend -type f -name '*.js' -not -path '*/node_modules/*')
 
+      - name: Audit backend dependencies
+        run: npm --prefix backend audit --audit-level=high
+        continue-on-error: true
+
       - name: Install frontend dependencies
         run: npm --prefix frontend install
+
+      - name: Audit frontend dependencies
+        run: npm --prefix frontend audit --audit-level=high
+        continue-on-error: true
 
       - name: Build frontend
         run: npm --prefix frontend run build
