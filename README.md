@@ -86,12 +86,12 @@ Copy-Item frontend\.env.example frontend\.env
 Edit `backend\.env` with your PostgreSQL credentials and a strong random `JWT_SECRET`:
 
 ```env
-PORT=5000
+PORT=5001
 NODE_ENV=development
 DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/talentgrid?schema=public"
 JWT_SECRET="your-long-random-secret-here"
 JWT_EXPIRES_IN="7d"
-CLIENT_URL="http://localhost:5173"
+CLIENT_URL="http://localhost:5174"
 ```
 
 ### 3. Install Dependencies, Migrate & Seed
@@ -111,10 +111,10 @@ Seeded accounts (override via `SEED_ADMIN_PASSWORD` / `SEED_CANDIDATE_PASSWORD` 
 In two terminals:
 
 ```powershell
-# Terminal 1 — Backend API (http://localhost:5000)
+# Terminal 1 — Backend API (http://localhost:5001)
 npm run dev:backend
 
-# Terminal 2 — Frontend App (http://localhost:5173)
+# Terminal 2 — Frontend App (http://localhost:5174)
 npm run dev:frontend
 ```
 
